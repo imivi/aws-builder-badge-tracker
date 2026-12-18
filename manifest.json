@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AWS Builder Badges Tracker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Track badge progress, daily & weekly streaks, and missed days on AWS Builder Center.",
   "browser_specific_settings": {
     "gecko": {

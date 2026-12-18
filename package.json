@@ -1,6 +1,6 @@
 {
   "name": "aws-builder-badges-addon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Firefox add-on to track AWS Builder Center badge progress, daily/weekly streaks, and missed days.",
   "scripts": {
     "test": "node --test test/*.test.js",
