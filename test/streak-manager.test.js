@@ -4,13 +4,13 @@ const StreakManager = require('../common/streak-manager');
 const { BADGES_DATA, RECURRING_ACTIVITIES } = require('../common/badges-data');
 
 test('Badge and activity definitions exist and match requirements', () => {
-  assert.equal(BADGES_DATA.length, 20, 'Should have exactly 20 badges');
-  assert.equal(RECURRING_ACTIVITIES.length, 5, 'Should have 3 daily and 2 weekly recurring activities');
+  assert.equal(BADGES_DATA.length, 26, 'Should have exactly 26 badges');
+  assert.equal(RECURRING_ACTIVITIES.length, 6, 'Should have 3 daily and 3 weekly recurring activities');
 
   const daily = RECURRING_ACTIVITIES.filter(a => a.period === 'daily');
   const weekly = RECURRING_ACTIVITIES.filter(a => a.period === 'weekly');
   assert.equal(daily.length, 3);
-  assert.equal(weekly.length, 2);
+  assert.equal(weekly.length, 3);
 });
 
 test('Date calculation functions', () => {
@@ -148,13 +148,58 @@ test('Manual streak override via setActivityStreak', () => {
   assert.equal(state.badges['7-day-visit-streak'].completed, true);
 });
 
+test('45-day visit and like streak milestones unlock badges', () => {
+  const state = StreakManager.createInitialState();
+  const day = new Date('2026-10-18T12:00:00');
+
+  const visitRes = StreakManager.setActivityStreak(state, 'daily_visit', 45, true, day);
+  assert.equal(visitRes.success, true);
+  assert.equal(state.badges['7-day-visit-streak'].completed, true);
+  assert.equal(state.badges['30-day-visit-streak'].completed, true);
+  assert.equal(state.badges['45-day-visit-streak'].completed, true);
+  assert.equal(state.badges['90-day-visit-streak'].completed, false);
+
+  const likeRes = StreakManager.setActivityStreak(state, 'daily_like', 45, true, day);
+  assert.equal(likeRes.success, true);
+  assert.equal(state.badges['45-day-like-streak'].completed, true);
+});
+
+test('Weekly poll vote streak unlocks Poll Regular badge', () => {
+  const state = StreakManager.createInitialState();
+  let currentMonday = new Date('2026-10-05T12:00:00');
+
+  for (let week = 1; week <= 4; week++) {
+    const res = StreakManager.toggleActivity(state, 'weekly_poll_vote', true, currentMonday);
+    if (week === 4) {
+      assert.equal(res.unlockedBadges.length, 1);
+      assert.equal(res.unlockedBadges[0].id, 'poll-regular');
+      assert.equal(state.badges['poll-regular'].completed, true);
+    }
+    currentMonday = new Date(currentMonday.getTime() + 7 * 86400000);
+  }
+  assert.equal(state.activities.weekly_poll_vote.currentStreak, 4);
+});
+
+test('Avid Reader counter badge requires 20 articles', () => {
+  const state = StreakManager.createInitialState();
+
+  StreakManager.updateBadge(state, 'avid-reader', { progress: 19 });
+  assert.equal(state.badges['avid-reader'].completed, false);
+
+  const res = StreakManager.updateBadge(state, 'avid-reader', { progress: 20 });
+  assert.equal(res.justCompleted, true);
+  assert.equal(state.badges['avid-reader'].completed, true);
+});
+
 test('Summary calculation', () => {
   const state = StreakManager.createInitialState();
   const today = new Date('2026-10-18T12:00:00');
   StreakManager.toggleActivity(state, 'daily_visit', true, today);
 
   const summary = StreakManager.getSummary(state, today);
-  assert.equal(summary.totalBadges, 20);
+  assert.equal(summary.totalBadges, 26);
+  assert.equal(summary.dailyTotal, 3);
+  assert.equal(summary.weeklyTotal, 3);
   assert.equal(summary.dailyCompleted, 1);
   assert.equal(summary.dailyPending, 2);
 });

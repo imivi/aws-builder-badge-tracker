@@ -462,16 +462,16 @@
     }
 
     const activeAlerts = (state.alerts || []).filter(a => !a.dismissed);
-    const totalBadges = allBadges.length || 20;
+    const totalBadges = allBadges.length || 26;
 
     return {
       totalBadges,
       completedBadgesCount,
       completedPercentage: Math.round((completedBadgesCount / totalBadges) * 100),
-      dailyTotal: 3,
+      dailyTotal: dailyCompleted + dailyPending,
       dailyPending,
       dailyCompleted,
-      weeklyTotal: 2,
+      weeklyTotal: weeklyCompleted + weeklyPending,
       weeklyPending,
       weeklyCompleted,
       activeAlertsCount: activeAlerts.length,

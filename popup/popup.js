@@ -92,10 +92,10 @@ function renderAll() {
       rewardTextEl.textContent = `Next Reward: $10 AWS Credits (${7 - c} badge${7 - c > 1 ? 's' : ''} left to 7)`;
     } else if (c < 14) {
       rewardTextEl.textContent = `Unlocked: $10 Credits! Next: +$20 Credits (${14 - c} badge${14 - c > 1 ? 's' : ''} left to 14)`;
-    } else if (c < 20) {
-      rewardTextEl.textContent = `Unlocked: $30 Credits! Next: $100 Exam Voucher (${20 - c} badge${20 - c > 1 ? 's' : ''} left to 20)`;
+    } else if (c < 21) {
+      rewardTextEl.textContent = `Unlocked: $30 Credits! Next: $100 Exam Voucher (${21 - c} badge${21 - c > 1 ? 's' : ''} left to 21)`;
     } else {
-      rewardTextEl.textContent = `🎉 All 20 Badges Complete! Claim your $100 Exam Voucher!`;
+      rewardTextEl.textContent = `🎉 All Rewards Unlocked! Claim your $100 Exam Voucher! (${c}/${summary.totalBadges} badges)`;
     }
   }
 
@@ -277,11 +277,18 @@ function renderBadges() {
   if (!grid || !appState) return;
 
   const allBadges = getBadges();
+  const streaksCount = allBadges.filter(b => b.type === 'streak').length;
   const completedCount = allBadges.filter(b => appState.badges && appState.badges[b.id] && appState.badges[b.id].completed).length;
   const incompleteCount = allBadges.length - completedCount;
 
+  const searchInputEl = document.getElementById('badge-search-input');
+  const allCountEl = document.getElementById('filter-all-count');
+  const streaksCountEl = document.getElementById('filter-streaks-count');
   const compCountEl = document.getElementById('filter-completed-count');
   const incompCountEl = document.getElementById('filter-incomplete-count');
+  if (searchInputEl) searchInputEl.placeholder = `Search ${allBadges.length} badges...`;
+  if (allCountEl) allCountEl.textContent = allBadges.length;
+  if (streaksCountEl) streaksCountEl.textContent = streaksCount;
   if (compCountEl) compCountEl.textContent = completedCount;
   if (incompCountEl) incompCountEl.textContent = incompleteCount;
 

@@ -53,6 +53,12 @@ The add-on also alerts the user if a day or week has been missed.
 | **90-Day Like Streak** | Like content daily for 90 consecutive days. |
 | **Valued Creator** | Get 10 likes on five of your articles. |
 | **Meaningful Contributor** | Get 10 likes on five of your comments. |
+| **Avid Reader** | Read 20 different articles on Builder Center. |
+| **45-Day Visit Streak** | Visit Builder Center at least once a day for 45 consecutive days while signed in. |
+| **45-Day Like Streak** | Leave at least one like on any content each day for 45 consecutive days. |
+| **Poll Participant** | Vote in a featured poll on Builder Center. |
+| **Poll Regular** | Vote in a featured poll at least once a week for 4 weeks in a row. |
+| **Builder on the Go** | Download the AWS Builder Center mobile app and sign in. If you already have the app, open it and sign in again. |
 
 ## Installation
 
@@ -114,8 +120,8 @@ This produces:
 
 * **[manifest.json](file:///home/imivi/Dev/aws-builder-badges-addon/manifest.json)**: Manifest V3 WebExtension definition with Gecko ID `aws-builder-badges@tracker`.
 * **[popup/](file:///home/imivi/Dev/aws-builder-badges-addon/popup)**:
-  * **Checklist Tab**: Daily (Visit, Comment, Like) and Weekly (Wish votes, Article publishing) activities with streak counters and reset countdowns.
-  * **Badges Tab**: Complete list of all 20 badges with category filters, search, and manual progress counters (+/-) or completion checkboxes.
+  * **Checklist Tab**: Daily (Visit, Comment, Like) and Weekly (Wish votes, Article publishing, Poll voting) activities with streak counters and reset countdowns.
+  * **Badges Tab**: Complete list of all 26 badges with category filters, search, and manual progress counters (+/-) or completion checkboxes.
   * **Alerts Tab**: History of missed day/week alerts and lost streak warnings.
   * **Settings Tab**: Notifications toggle, auto-visit detection toggle, JSON export/import for backup, and data reset.
 * **[background/](file:///home/imivi/Dev/aws-builder-badges-addon/background)**: Background service managing periodic streak checks (alarms), toolbar badge counter (pending daily tasks), and browser notifications.
